@@ -1,28 +1,28 @@
 version: '3.8'
 services:
   internetbanking:
-    image: newpanda7756/ib-image:latest
+    image: kaysekoushick/ib-image:latest
     ports:
       - "81:80"
     deploy:
       replicas: 3
 
   mobilebanking:
-    image: newpanda7756/mb-image:latest
+    image: kaysekoushick/mb-image:latest
     ports:
       - "82:80"
     deploy:
       replicas: 3
 
   insurance:
-    image: newpanda7756/insurance-image:latest
+    image: kaysekoushick/insurance-image:latest
     ports:
-      - "83:80"
+      - "88:80"
     deploy:
       replicas: 3
 
   loan:
-    image: newpanda7756/loans-image:latest
+    image: kaysekoushick/loans-image:latest
     ports:
       - "84:80"
     deploy:
