@@ -17,7 +17,7 @@ services:
   insurance:
     image: kaysekoushick/insurance-image:latest
     ports:
-      - "89:80"
+      - "8086:80"
     deploy:
       replicas: 3
 
