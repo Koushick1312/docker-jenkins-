@@ -16,7 +16,6 @@ pipeline {
         stage('Build Images') {
             steps {
                 sh '''
-                docker buildx version
                 docker build -t $DOCKER_USER/ib-image services/internetbanking
                 docker build -t $DOCKER_USER/mb-image services/mobilebanking
                 docker build -t $DOCKER_USER/insurance-image services/insurance
