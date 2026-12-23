@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_USER = "newpanda7756"
+        DOCKER_USER = "kaysekoushick"
     }
 
     stages {
