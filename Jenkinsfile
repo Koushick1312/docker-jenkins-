@@ -18,10 +18,10 @@ pipeline {
                 sh '''
                 apt install docker.io -y
                 apt install docker.io docker-compose -y
-                docker build -t kaysekoushick/ib-image services/internetbanking
-                docker build -t kaysekoushick/mb-image services/mobilebanking
-                docker build -t kaysekoushick/insurance-image services/insurance
-                docker build -t kaysekoushick/loans-image services/loan
+                docker build -t $DOCKER_USER/ib-image services/internetbanking
+                docker build -t $DOCKER_USER/mb-image services/mobilebanking
+                docker build -t $DOCKER_USER/insurance-image services/insurance
+                docker build -t $DOCKER_USER/loans-image services/loan
                 '''
             }
         }
@@ -29,11 +29,11 @@ pipeline {
         stage('Push Images') {
             steps {
                 sh '''
-                docker login -u kaysekoushick -p dckr_pat_ylZDE9tK0YsChLpxnTAw60d2YVQ
-                docker push kaysekoushick/ib-image
-                docker push kaysekoushick/mb-image
-                docker push kaysekoushick/insurance-image
-                docker push kaysekoushick/loans-image
+                docker login -u $DOCKER_USER -p $PASSWORD
+                docker push $DOCKER_USER/ib-image
+                docker push $DOCKER_USER/mb-image
+                docker push $DOCKER_USER/insurance-image
+                docker push $DOCKER_USER/loans-image
                 '''
             }
         }
