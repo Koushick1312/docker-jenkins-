@@ -16,8 +16,7 @@ pipeline {
         stage('Build Images') {
             steps {
                 sh '''
-                apt install docker.io -y
-                apt install docker.io docker-compose -y
+                docker buildx version
                 docker build -t $DOCKER_USER/ib-image services/internetbanking
                 docker build -t $DOCKER_USER/mb-image services/mobilebanking
                 docker build -t $DOCKER_USER/insurance-image services/insurance
