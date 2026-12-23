@@ -1,28 +1,28 @@
 version: '3.8'
 services:
   internetbanking:
-    image: kaysekoushick/ib-image:latest
+    image: $DOCKER_USER/ib-image:latest
     ports:
       - "81:80"
     deploy:
       replicas: 3
 
   mobilebanking:
-    image: kaysekoushick/mb-image:latest
+    image: $DOCKER_USER/mb-image:latest
     ports:
       - "82:80"
     deploy:
       replicas: 3
 
   insurance:
-    image: kaysekoushick/insurance-image:latest
+    image: $DOCKER_USER/insurance-image:latest
     ports:
       - "8086:80"
     deploy:
       replicas: 3
 
   loan:
-    image: kaysekoushick/loans-image:latest
+    image: $DOCKER_USER/loans-image:latest
     ports:
       - "84:80"
     deploy:
